@@ -42,4 +42,4 @@
 
 * <nowiki>http://&lt;yourserver&gt;/&lt;yourfilepath&gt;/oauth4myexp/template.php</nowiki> is also provided to allow developers to build upon to create their own bespoke client application.  Please read the details in instructions.htm, which comes with the PHP client application, for further details.
 
-* For any problems with using OAuth for myExperiment API calls please contact [mailto:drn05r@ecs.soton.ac.uk David Newman] or the [mailto:myexperiment-hackers@nongnu.org myExperiment Developers mailing list].
+* For any problems with using OAuth for myExperiment API calls please contact [mailto:myexperiment-developers@googlegroups.com the myExperiment Developers List].
