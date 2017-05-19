@@ -1,0 +1,78 @@
+== Index of ratings ==
+
+Planned.
+
+== Create rating ==
+
+Planned.
+
+
+
+== Read rating ==
+
+URL: '''<tt>GET http://www.myexperiment.org/rating.xml?id=1</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0" encoding="UTF-8" ?> 
+<rating uri="http://www.myexperiment.org/rating.xml?id=1" resource="http://www.myexperiment.org/workflows/6/ratings/1">
+  <owner uri="http://www.myexperiment.org/user.xml?id=2" resource="http://www.myexperiment.org/users/2">David Withers</owner> 
+  <rating>4</rating> 
+  <created-at>Wed Oct 03 18:36:31 +0100 2007</created-at> 
+</rating>
+</pre>
+
+
+
+== Update rating ==
+
+URL: '''<tt>PUT http://www.myexperiment.org/rating.xml?id=1</tt>'''
+
+Example input:
+
+<pre style="overflow: hidden">
+<?xml version="1.0" encoding="UTF-8" ?>
+<rating>
+  <rating>5</rating>
+</rating>
+</pre>
+
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0" encoding="UTF-8" ?> 
+<rating uri="http://www.myexperiment.org/rating.xml?id=1" resource="http://www.myexperiment.org/workflows/6/ratings/1">
+  <owner uri="http://www.myexperiment.org/user.xml?id=2" resource="http://www.myexperiment.org/users/2">David Withers</owner> 
+  <rating>5</rating> 
+  <created-at>Wed Oct 03 18:36:31 +0100 2007</created-at> 
+</rating>
+</pre>
+
+
+
+== Delete rating ==
+
+URL: '''<tt>DELETE http://www.myexperiment.org/rating.xml?id=1</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0" encoding="UTF-8" ?> 
+<rating uri="http://www.myexperiment.org/rating.xml?id=1" resource="http://www.myexperiment.org/workflows/6/ratings/1">
+  <owner uri="http://www.myexperiment.org/user.xml?id=2" resource="http://www.myexperiment.org/users/2">David Withers</owner> 
+  <rating>5</rating> 
+  <created-at>Wed Oct 03 18:36:31 +0100 2007</created-at> 
+</rating>
+</pre>
+
+
+
+== Elements for rating ==
+
+* '''id''' - the id of the rating
+* '''owner''' - the user who submitted for the rating
+* '''subject''' - the subject being rated (e.g. a workflow, file, pack, etc.)
+* '''rating''' - the rating score (a integer between 1 and 5)
+* '''created-at''' - the date/time the rating was submitted
