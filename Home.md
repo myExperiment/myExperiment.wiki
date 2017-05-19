@@ -1,3 +1,3 @@
 Welcome to the myExperiment wiki!
 
-[[API Documentation|Developers:API]]
+[[API Documentation|Developer:API]]
