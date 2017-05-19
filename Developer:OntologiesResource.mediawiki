@@ -1,0 +1,130 @@
+== Index of ontologies  ==
+
+URI: '''<tt>GET http://www.myexperiment.org/ontologies.xml</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0"?>
+<ontologies>
+  <ontology resource="http://www.myexperiment.org/ontologies/1" uri="http://www.myexperiment.org/ontology.xml?id=1">myExperiment pack ontology</ontology>
+</ontologies>
+</pre>
+
+
+
+== Create ontology ==
+
+URI: '''<tt>POST http://www.myexperiment.org/ontology.xml</tt>'''
+
+Example input:
+
+<pre style="overflow: hidden">
+<?xml version="1.0">
+<ontology>
+  <title>myExperiment pack ontology</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an ontology for expressing the relationships between pack items in myExperiment.</description>
+</ontology>
+</pre>
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0"?>
+<ontology uri="http://www.myexperiment.org/ontology.xml?id=1" resource="http://www.myexperiment.org/ontologies/1">
+  <id>1</id>
+  <user uri="http://myexp-ubuntu/user.xml?id=22" resource="http://myexp-ubuntu/users/22">Don Cruickshank</user>
+  <title>myExperiment pack ontology</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an ontology for expressing the relationships between pack items in myExperiment.</description>
+  <created-at>Fri Jun 03 18:04:56 +0100 2011</created-at>
+</ontology>
+</pre>
+
+
+== Read ontology ==
+
+URI: '''<tt>GET http://www.myexperiment.org/ontology.xml?id=1</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0"?>
+<ontology uri="http://www.myexperiment.org/ontology.xml?id=1" resource="http://www.myexperiment.org/ontologies/1">
+  <id>1</id>
+  <user uri="http://myexp-ubuntu/user.xml?id=22" resource="http://myexp-ubuntu/users/22">Don Cruickshank</user>
+  <title>myExperiment pack ontology</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an ontology for expressing the relationships between pack items in myExperiment.</description>
+  <created-at>Fri Jun 03 18:04:56 +0100 2011</created-at>
+</ontology>
+</pre>
+
+
+
+== Update ontology ==
+
+URI: '''<tt>PUT http://www.myexperiment.org/ontology.xml?id=1</tt>'''
+
+Example input:
+
+<pre style="overflow: hidden">
+<?xml version="1.0">
+<ontology>
+  <title>myExperiment pack ontology (updated)</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an updated ontology for expressing the relationships between pack items in myExperiment.</description>
+</ontology>
+</pre>
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0"?>
+<ontology uri="http://www.myexperiment.org/ontology.xml?id=1" resource="http://www.myexperiment.org/ontologies/1">
+  <id>1</id>
+  <user uri="http://myexp-ubuntu/user.xml?id=22" resource="http://myexp-ubuntu/users/22">Don Cruickshank</user>
+  <title>myExperiment pack ontology (updated)</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an updated ontology for expressing the relationships between pack items in myExperiment.</description>
+  <created-at>Fri Jun 03 18:04:56 +0100 2011</created-at>
+</ontology>
+</pre>
+
+
+
+== Delete ontology ==
+
+URI: '''<tt>DELETE http://www.myexperiment.org/ontology.xml?id=1</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<ontology uri="http://www.myexperiment.org/ontology.xml?id=1" resource="http://www.myexperiment.org/ontologies/1">
+  <id>1</id>
+  <user uri="http://myexp-ubuntu/user.xml?id=22" resource="http://myexp-ubuntu/users/22">Don Cruickshank</user>
+  <title>myExperiment pack ontology (updated)</title>
+  <uri>http://www.myexperiment.org/2010/pack</uri>
+  <prefix>pack</prefix>
+  <description>This is an updated ontology for expressing the relationships between pack items in myExperiment.</description>
+  <created-at>Fri Jun 03 18:04:56 +0100 2011</created-at>
+</ontology>
+</pre>
+
+
+== Elements for ontology ==
+
+* '''id''' - the id of the ontpology
+* '''user''' - the user who submitted the ontology
+* '''title''' - the title of the ontology
+* '''uri''' - The Unique Resource Identifier (URI) for the ontology
+* '''prefix''' - The prefix for the ontology to allow properties of the ontology to be displayed in short form (e.g. http://www.myexperiment.org/2010/pack/inputDataTo => pack:inputDataTo)
+* '''description''' - A description of the purpose of the ontology
+* '''created-at''' - the date/time the ontology was created (submitted to myExperiment)
+* '''updated-at''' - the date/time the ontology resource was last modified
