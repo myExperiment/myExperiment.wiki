@@ -1,0 +1,33 @@
+== Index of downloads ==
+
+Planned.
+
+== Create download ==
+
+Not applicable as download events are created as a consequence of downloading resources from myExperiment.
+
+
+
+== Read download ==
+
+Implemented - missing documentation. 
+
+
+
+== Update download ==
+
+Not implemented as there is nothing to update.
+
+
+
+== Delete download ==
+
+Not implemented.
+
+
+
+== Elements for download ==
+
+* '''id''' - the id of the download
+* '''item''' - the resource that was downloaded (e.g. workflow, file, pack, etc.)
+* '''user''' - the user who downloaded the resource
