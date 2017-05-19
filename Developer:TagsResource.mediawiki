@@ -1,82 +1,63 @@
-== Index of taggings ==
+= Tags Resource =
 
-URI: '''<tt>GET http://www.myexperiment.org/taggings.xml</tt>'''
+== Index of tags ==
 
-Example output:
-
-<pre style="overflow: hidden">
-<?xml version="1.0"?>
-<taggings>
-  <tagging uri="http://www.myexperiment.org/tagging.xml?id=2">bioinformatics</tagging>
-  <tagging uri="http://www.myexperiment.org/tagging.xml?id=3">bioinformatics</tagging>
-  <tagging uri="http://www.myexperiment.org/tagging.xml?id=4">bioinformatics</tagging>
-  <tagging uri="http://www.myexperiment.org/tagging.xml?id=5">bioinformatics</tagging>
-  <tagging uri="http://www.myexperiment.org/tagging.xml?id=6">bioinformatics</tagging>
-</taggings>
-</pre>
-
-
-== Create tagging ==
-
-URI: '''<tt>POST http://www.myexperiment.org/tagging.xml</tt>'''
-
-Example input:
-
-<pre style="overflow: hidden">
-<?xml version="1.0"?>
-<tagging>
-  <subject resource="http://www.myexperiment.org/workflows/4"/>
-  <label>bioinformatics</label>
-</tagging>
-</pre>
-
+URL: '''<tt>GET http://www.myexperiment.org/tags.xml</tt>'''
 
 Example output:
 
 <pre style="overflow: hidden">
-<?xml version="1.0"?>
-<tagging uri="http://www.myexperiment.org/tagging.xml?id=2">
-  <id>2</id>
-  <tag uri="http://www.myexperiment.org/tag.xml?id=39" resource="http://www.myexperiment.org/tags/39">bioinformatics</tag>
-  <subject>
-    <workflow resource="http://www.myexperiment.org/workflows/4" uri="http://www.myexperiment.org/workflow.xml?id=4" version="2">EBI InterProScan</workflow>
-  </subject>
-  <user resource="http://www.myexperiment.org/users/6" uri="http://www.myexperiment.org/user.xml?id=6">Duncan Hull</user>
-  <created-at>Wed Oct 03 18:36:35 +0100 2007</created-at>
-  <label>bioinformatics</label>
-</tagging>
+<?xml version='1.0' encoding='UTF-8'?>
+<tags>
+  <tag uri='http://www.myexperiment.org/tag.xml?id=1' resource='http://www.myexperiment.org/tags/1'>3D structure</tag>
+  <tag uri='http://www.myexperiment.org/tag.xml?id=2' resource='http://www.myexperiment.org/tags/2'>additive genetic effects</tag>
+  <tag uri='http://www.myexperiment.org/tag.xml?id=3' resource='http://www.myexperiment.org/tags/3'>adenine</tag>
+  <tag uri='http://www.myexperiment.org/tag.xml?id=5' resource='http://www.myexperiment.org/tags/5'>AIDA</tag>
+  <tag uri='http://www.myexperiment.org/tag.xml?id=6' resource='http://www.myexperiment.org/tags/6'>algorithm</tag>
+  ...
+</tags>
 </pre>
 
 
 
-== Read tagging ==
-
-URI: '''<tt>GET http://www.myexperiment.org/tagging.xml?id=2</tt>'''
-
-Example output:
-
-<pre style="overflow: hidden">
-<?xml version="1.0"?>
-<tagging uri="http://www.myexperiment.org/tagging.xml?id=2">
-  <id>2</id>
-  <tag uri="http://www.myexperiment.org/tag.xml?id=39" resource="http://www.myexperiment.org/tags/39">bioinformatics</tag>
-  <subject>
-    <workflow resource="http://www.myexperiment.org/workflows/4" uri="http://www.myexperiment.org/workflow.xml?id=4" version="2">EBI InterProScan</workflow>
-  </subject>
-  <user resource="http://www.myexperiment.org/users/6" uri="http://www.myexperiment.org/user.xml?id=6">Duncan Hull</user>
-  <created-at>Wed Oct 03 18:36:35 +0100 2007</created-at>
-  <label>bioinformatics</label>
-</tagging>
-</pre>
-
-
-
-== Update tagging ==
+== Create tag ==
 
 Planned.
 
 
 
-== Delete tagging ==
+== Read tag ==
+
+URL: '''<tt>http://www.myexperiment.org/tag.xml?id=38</tt>'''
+
+Example output:
+
+<pre style="overflow: hidden">
+<?xml version="1.0" encoding="UTF-8" ?> 
+<tag uri="http://www.myexperiment.org/tag.xml?id=38" resource="http://www.myexperiment.org/tags/38">
+  <name>BioAID</name> 
+  <count>20</count> 
+</tag>
+</pre>
+
+
+
+== Update tag ==
 
 Planned.
+
+
+
+== Delete tag ==
+
+Planned.
+
+
+
+== Elements for tag ==
+
+* '''id''' - the id of the tag
+* '''name''' - the actual word / phrase the tag represents
+* '''count''' - the number of times the tag has been used
+* '''taggings''' - a list of instances where the tag has been used (tagging resources)
+* '''tagged''' - a list of resources that have been tagged by the tag (e.g. workflows, files, groups, etc.)
