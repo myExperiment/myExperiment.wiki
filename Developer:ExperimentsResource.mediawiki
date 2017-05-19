@@ -1,0 +1,52 @@
+== Index of experiments  ==
+
+Planned.
+
+
+
+== Create experiment ==
+
+Planned.
+
+
+
+== Read experiment ==
+
+URL: '''<tt>GET http://www.myexperiment.org/experiment.xml?id=20</tt>'''
+
+Example output:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8"?>
+<experiment uri="http://www.myexperiment.org/experiment.xml?id=20" resource="http://www.myexperiment.org/experiments/20">
+  <id>20</id>
+  <owner uri="http://www.myexperiment.org/user.xml?id=22" resource="http://www.myexperiment.org/users/22">Don Cruickshank</owner>
+  <title>Don's unique tag experiment</title>
+  <description>&lt;p&gt;This is a test experiment where I will run the Unique Tags example workflow a few times.&lt;/p&gt;</description>
+  <created-at>Fri Jul 25 15:09:08 +0100 2008</created-at>
+</experiment>
+</pre>
+
+
+
+== Update experiment ==
+
+Planned.
+
+
+
+== Delete experiment ==
+
+Planned.
+
+
+
+== Elements for experiment ==
+
+* '''id''' - the id of the experiment
+* '''owner''' - the user who owns the experiment
+* '''title''' - the title of the experiment
+* '''description''' - a description of the experiment
+* '''jobs''' - the list of jobs that make up the experiment
+* '''created-at''' - the date/time the experiment was created
+* '''updated-at''' - the date/time the experiment was last modified
