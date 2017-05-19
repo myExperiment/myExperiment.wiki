@@ -1,0 +1,389 @@
+<h2 style="margin:0; margin-top:10px; background:#ccffff; font-size:150%; font-weight:bold; border:1px solid #a3bfb1; text-align:left; color:#000; padding:0.2em 0.4em;">Developer API Documentation</h2>
+
+<br />
+
+__TOC__
+
+If you wish to experiment with the API using test data, please use http://sandbox.myexperiment.org/ instead of the main site.  If you require any support or requests with regards to the myExperiment sandbox, please contact [mailto:dgc@ecs.soton.ac.uk Don Cruickshank].
+
+The interactive HTTP request builder at http://sandbox.myexperiment.org/mashup/api is a great place to try out REST requests.
+
+myExperiment supports secure requests using [http://oauth.net OAuth].  See [[Developer:OAuth|OAuth]] for how to set up your own client applications to make secure HTTP requests to the API using OAuth.  Though not as secure, you may also use a session cookie to obtain access to a particular myExperiment account.  This process is described in [[Developer:SessionCookie|Simple cookie authentication]].
+
+== Resources ==
+
+{| class="api-coverage"
+! Resource
+! Index
+! Create
+! Read
+! Update
+! Delete
+! Elements
+|-
+| [[Developer:AnnouncementsResource|Announcements]]
+| class="impl" | [[Developer:AnnouncementsResource#Index_of_announcements|Implemented]]
+| class="will" | [[Developer:AnnouncementsResource#Create_announcement|Planned]]
+| class="impl" | [[Developer:AnnouncementsResource#Read_announcement|Implemented]]
+| class="will" | [[Developer:AnnouncementsResource#Update_announcement|Planned]]
+| class="will" | [[Developer:AnnouncementsResource#Delete_announcement|Planned]]
+| class="impl" | [[Developer:AnnouncementsResource#Elements_for_announcement|Listed]]
+|-
+| [[Developer:CitationsResource|Citations]]
+| class="will" | [[Developer:CitationsResource#Index_of_citations|Planned]]
+| class="will" | [[Developer:CitationsResource#Create_citation|Planned]]
+| class="impl" | [[Developer:CitationsResource#Read_citation|Implemented]]
+| class="will" | [[Developer:CitationsResource#Update_citation|Planned]]
+| class="will" | [[Developer:CitationsResource#Delete_citation|Planned]]
+| class="impl" | [[Developer:CitationsResource#Elements_for_citation|Listed]]
+|-
+| [[Developer:CommentsResource|Comments]]
+| class="impl" | [[Developer:CommentsResource#Index_of_comments|Implemented]]
+| class="impl" | [[Developer:CommentsResource#Create_comment|Implemented]]
+| class="impl" | [[Developer:CommentsResource#Read_comment|Implemented]]
+| class="wont" | [[Developer:CommentsResource#Update_comment|Not planned]]
+| class="impl" | [[Developer:CommentsResource#Delete_comment|Implemented]]
+| class="impl" | [[Developer:CommentsResource#Elements_for_comment|Listed]]
+|-
+| [[Developer:CreditsResource|Credits]]
+| class="impl" | [[Developer:CreditsResource#Index_of_credits|Implemented]]
+| class="will" | [[Developer:CreditsResource#Create_credit|Planned]]
+| class="impl" | [[Developer:CreditsResource#Read_credit|Implemented]]
+| class="wont" | [[Developer:CreditsResource#Update_credit|Not planned]]
+| class="will" | [[Developer:CreditsResource#Delete_credit|Planned]]
+| class="impl" | [[Developer:CreditsResource#Elements_for_credit|Listed]]
+|-
+| [[Developer:CurationEventsResource|Curation events]]
+| class="impl" | [[Developer:CurationEventsResource#Index_of_curation_events|Implemented]]
+| class="will" | [[Developer:CurationEventsResource#Create_curation_event|Planned]]
+| class="impl" | [[Developer:CurationEventsResource#Read_curation_event|Implemented]]
+| class="wont" | [[Developer:CurationEventsResource#Update_curation_event|Not planned]]
+| class="will" | [[Developer:CurationEventsResource#Delete_curation_event|Planned]]
+| class="impl" | [[Developer:CurationEventsResource#Elements_for_curation_event|Listed]]
+|-
+| [[Developer:DownloadsResource|Downloads]]
+| class="will" | [[Developer:DownloadsResource#Index_of_downloads|Planned]]
+| class="wont" | [[Developer:DownloadsResource#Create_download|Not planned]]
+| class="impl" | [[Developer:DownloadsResource#Read_download|Implemented]]
+| class="wont" | [[Developer:DownloadsResource#Update_download|Not planned]]
+| class="wont" | [[Developer:DownloadsResource#Delete_download|Not planned]]
+| class="impl" | [[Developer:DownloadsResource#Elements_for_download|Listed]]
+|-
+| [[Developer:ExperimentsResource|Experiments]]
+| class="will" | [[Developer:ExperimentsResource#Index_of_experiments|Planned]]
+| class="will" | [[Developer:ExperimentsResource#Create_experiment|Planned]]
+| class="impl" | [[Developer:ExperimentsResource#Read_experiment|Implemented]]
+| class="will" | [[Developer:ExperimentsResource#Update_experiment|Planned]]
+| class="will" | [[Developer:ExperimentsResource#Delete_experiment|Planned]]
+| class="impl" | [[Developer:ExperimentsResource#Elements_for_experiment|Listed]]
+|-
+| [[Developer:ExternalsResource|Externals (Packs)]]
+| class="will" | [[Developer:ExternalsResource#Index_of_externals|Planned]]
+| class="impl" | [[Developer:ExternalsResource#Create_external|Implemented]]
+| class="impl" | [[Developer:ExternalsResource#Read_external|Implemented]]
+| class="impl" | [[Developer:ExternalsResource#Update_external|Implemented]]
+| class="impl" | [[Developer:ExternalsResource#Delete_external|Implemented]]
+| class="impl" | [[Developer:ExternalsResource#Elements_for_external|Listed]]
+|-
+| [[Developer:FavouritesResource|Favourites]]
+| class="will" | [[Developer:FavouritesResource#Index_of_favourites|Planned]]
+| class="impl" | [[Developer:FavouritesResource#Create_favourite|Implemented]]
+| class="impl" | [[Developer:FavouritesResource#Read_favourite|Implemented]]
+| class="impl" | [[Developer:FavouritesResource#Update_favourite|Implemented]]
+| class="impl" | [[Developer:FavouritesResource#Delete_favourite|Implemented]]
+| class="impl" | [[Developer:FavouritesResource#Elements_for_favourite|Listed]]
+|-
+| [[Developer:FilesResource|Files]]
+| class="impl" | [[Developer:FilesResource#Index_of_files|Implemented]]
+| class="impl" | [[Developer:FilesResource#Create_file|Implemented]]
+| class="impl" | [[Developer:FilesResource#Read_file|Implemented]]
+| class="impl" | [[Developer:FilesResource#Update_file|Implemented]]
+| class="impl" | [[Developer:FilesResource#Delete_file|Implemented]]
+| class="impl" | [[Developer:FilesResource#Elements_for_file|Listed]]
+|-
+| [[Developer:GroupsResource|Groups]]
+| class="impl" | [[Developer:GroupsResource#Index_of_groups|Implemented]]
+| class="will" | [[Developer:GroupsResource#Create_group|Planned]]
+| class="impl" | [[Developer:GroupsResource#Read_group|Implemented]]
+| class="will" | [[Developer:GroupsResource#Update_group|Planned]]
+| class="will" | [[Developer:GroupsResource#Delete_group|Planned]]
+| class="impl" | [[Developer:GroupsResource#Elements_for_group|Listed]]
+|-
+| [[Developer:InternalsResource|Internals (Packs)]]
+| class="will" | [[Developer:InternalsResource#Index_of_internals|Planned]]
+| class="impl" | [[Developer:InternalsResource#Create_internal|Implemented]]
+| class="impl" | [[Developer:InternalsResource#Read_internal|Implemented]]
+| class="impl" | [[Developer:InternalsResource#Update_internal|Implemented]]
+| class="impl" | [[Developer:InternalsResource#Delete_internal|Implemented]]
+| class="impl" | [[Developer:InternalsResource#Elements_for_internal|Listed]]
+|-
+| [[Developer:JobsResource|Jobs]]
+| class="will" | [[Developer:JobsResource#Index_of_jobs|Planned]]
+| class="will" | [[Developer:JobsResource#Create_job|Planned]]
+| class="impl" | [[Developer:JobsResource#Read_job|Implemented]]
+| class="will" | [[Developer:JobsResource#Update_job|Planned]]
+| class="will" | [[Developer:JobsResource#Delete_job|Planned]]
+| class="impl" | [[Developer:JobsResource#Elements_for_job|Listed]]
+|-
+| [[Developer:LicensesResource|Licenses]]
+| class="impl" | [[Developer:LicensesResource#Index_of_licenses|Implemented]]
+| class="will" | [[Developer:LicensesResource#Create_license|Planned]]
+| class="impl" | [[Developer:LicensesResource#Read_license|Implemented]]
+| class="will" | [[Developer:LicensesResource#Update_license|Planned]]
+| class="will" | [[Developer:LicensesResource#Delete_license|Planned]]
+| class="impl" | [[Developer:LicensesResource#Elements_for_license|Listed]]
+|-
+| [[Developer:MessagesResource|Messages]]
+| class="impl" | [[Developer:MessagesResource#Index_of_messages|Implemented]]
+| class="will" | [[Developer:MessagesResource#Create_message|Planned]]
+| class="impl" | [[Developer:MessagesResource#Read_message|Implemented]]
+| class="will" | [[Developer:MessagesResource#Update_message|Planned]]
+| class="will" | [[Developer:MessagesResource#Delete_message|Planned]]
+| class="impl" | [[Developer:MessagesResource#Elements_for_message|Listed]]
+|-
+| [[Developer:OntologiesResource|Ontologies]]
+| class="impl" | [[Developer:OntologiesResource#Index_of_ontologies|Implemented]]
+| class="impl" | [[Developer:OntologiesResource#Create_ontology|Implemented]]
+| class="impl" | [[Developer:OntologiesResource#Read_ontology|Implemented]]
+| class="impl" | [[Developer:OntologiesResource#Update_ontology|Implemented]]
+| class="impl" | [[Developer:OntologiesResource#Delete_ontology|Implemented]]
+| class="impl" | [[Developer:OntologiesResource#Elements_for_ontology|Listed]]
+|-
+| [[Developer:PacksResource|Packs]]
+| class="impl" | [[Developer:PacksResource#Index_of_packs|Implemented]]
+| class="impl" | [[Developer:PacksResource#Create_pack|Implemented]]
+| class="impl" | [[Developer:PacksResource#Read_pack|Implemented]]
+| class="impl" | [[Developer:PacksResource#Update_pack|Implemented]]
+| class="impl" | [[Developer:PacksResource#Delete_pack|Implemented]]
+| class="impl" | [[Developer:PacksResource#Elements_for_pack|Listed]]
+|-
+| [[Developer:PicturesResource|Pictures]]
+| class="will" | [[Developer:PicturesResource#Index_of_pictures|Planned]]
+| class="will" | [[Developer:PicturesResource#Create_picture|Planned]]
+| class="impl" | [[Developer:PicturesResource#Read_picture|Implemented]]
+| class="will" | [[Developer:PicturesResource#Update_picture|Planned]]
+| class="will" | [[Developer:PicturesResource#Delete_picture|Planned]]
+| class="impl" | [[Developer:PicturesResource#Elements_for_picture|Listed]]
+|-
+| [[Developer:PredicatesResource|Predicates]]
+| class="impl" | [[Developer:PredicatesResource#Index_of_predicates|Implemented]]
+| class="impl" | [[Developer:PredicatesResource#Create_predicate|Implemented]]
+| class="impl" | [[Developer:PredicatesResource#Read_predicate|Implemented]]
+| class="impl" | [[Developer:PredicatesResource#Update_predicate|Implemented]]
+| class="impl" | [[Developer:PredicatesResource#Delete_predicate|Implemented]]
+| class="impl" | [[Developer:PredicatesResource#Elements_for_predicate|Listed]]
+|-
+| [[Developer:RatingsResource|Ratings]]
+| class="will" | [[Developer:RatingsResource#Index_of_ratings|Planned]]
+| class="will" | [[Developer:RatingsResource#Create_rating|Planned]]
+| class="impl" | [[Developer:RatingsResource#Read_rating|Implemented]]
+| class="impl" | [[Developer:RatingsResource#Update_rating|Implemented]]
+| class="impl" | [[Developer:RatingsResource#Delete_rating|Implemented]]
+| class="impl" | [[Developer:RatingsResource#Elements_for_rating|Listed]]
+|-
+| [[Developer:RelationshipsResource|Relationships]]
+| class="impl" | [[Developer:RelationshipsResource#Index_of_relationships|Implemented]]
+| class="impl" | [[Developer:RelationshipsResource#Create_relationship|Implemented]]
+| class="impl" | [[Developer:RelationshipsResource#Read_relationship|Implemented]]
+| class="wont" | [[Developer:RelationshipsResource#Update_relationship|Not planned]]
+| class="impl" | [[Developer:RelationshipsResource#Delete_relationship|Implemented]]
+| class="impl"  | [[Developer:RelationshipsResource#Elements_for_relationship|Listed]]
+|-
+| [[Developer:ReviewsResource|Reviews]]
+| class="will" | [[Developer:ReviewsResource#Index_of_reviews|Planned]]
+| class="will" | [[Developer:ReviewsResource#Create_review|Planned]]
+| class="impl" | [[Developer:ReviewsResource#Read_review|Implemented]]
+| class="will" | [[Developer:ReviewsResource#Update_review|Planned]]
+| class="will" | [[Developer:ReviewsResource#Delete_review|Planned]]
+| class="impl" | [[Developer:ReviewsResource#Elements_for_review|Listed]]
+|-
+| [[Developer:RunnersResource|Runners]]
+| class="will" | [[Developer:RunnersResource#Index_of_runners|Planned]]
+| class="will" | [[Developer:RunnersResource#Create_runner|Planned]]
+| class="impl" | [[Developer:RunnersResource#Read_runner|Implemented]]
+| class="will" | [[Developer:RunnersResource#Update_runner|Planned]]
+| class="will" | [[Developer:RunnersResource#Delete_runner|Planned]]
+| class="impl" | [[Developer:RunnersResource#Elements_for_runner|Listed]]
+|-
+| [[Developer:TagsResource|Tags]]
+| class="impl" | [[Developer:TagsResource#Index_of_tags|Implemented]]
+| class="will" | [[Developer:TagsResource#Create_tag|Planned]]
+| class="impl" | [[Developer:TagsResource#Read_tag|Implemented]]
+| class="will" | [[Developer:TagsResource#Update_tag|Planned]]
+| class="will" | [[Developer:TagsResource#Delete_tag|Planned]]
+| class="impl" | [[Developer:TagsResource#Elements_for_tag|Listed]]
+|-
+| [[Developer:TaggingsResource|Taggings]]
+| class="impl" | [[Developer:TaggingsResource#Index_of_taggings|Implemented]]
+| class="impl" | [[Developer:TaggingsResource#Create_tagging|Implemented]]
+| class="impl" | [[Developer:TaggingsResource#Read_tagging|Implemented]]
+| class="will" | [[Developer:TaggingsResource#Update_tagging|Planned]]
+| class="will" | [[Developer:TaggingsResource#Delete_tagging|Planned]]
+| class="impl" | [[Developer:TaggingsResource#Elements_for_tagging|Listed]]
+|-
+| [[Developer:TypesResource|Types]]
+| class="impl" | [[Developer:TypesResource#Index_of_types|Implemented]]
+| class="will" | [[Developer:TypesResource#Create_type|Planned]]
+| class="impl" | [[Developer:TypesResource#Read_type|Implemented]]
+| class="will" | [[Developer:TypesResource#Update_type|Planned]]
+| class="will" | [[Developer:TypesResource#Delete_type|Planned]]
+| class="impl" | [[Developer:TypesResource#Elements_for_type|Listed]]
+|-
+| [[Developer:UsersResource|Users]]
+| class="impl" | [[Developer:UsersResource#Index_of_users|Implemented]]
+| class="will" | [[Developer:UsersResource#Create_user|Planned]]
+| class="impl" | [[Developer:UsersResource#Read_user|Implemented]]
+| class="will" | [[Developer:UsersResource#Update_user|Planned]]
+| class="will" | [[Developer:UsersResource#Delete_user|Planned]]
+| class="impl" | [[Developer:UsersResource#Elements_for_user|Listed]]
+|-
+| [[Developer:WorkflowsResource|Workflows]]
+| class="impl" | [[Developer:WorkflowsResource#Index_of_workflows|Implemented]]
+| class="impl" | [[Developer:WorkflowsResource#Create_workflow|Implemented]]
+| class="impl" | [[Developer:WorkflowsResource#Read_workflow|Implemented]]
+| class="impl" | [[Developer:WorkflowsResource#Update_workflow|Implemented]]
+| class="impl" | [[Developer:WorkflowsResource#Delete_workflow|Implemented]]
+| class="impl" | [[Developer:WorkflowsResource#Elements_for_workflow|Listed]]
+|}
+
+=== Components ===
+
+The API for finding, creating and organizing Taverna components is described here: [[Developer:Components]]
+
+== Search ==
+
+The API search facility uses the same search engine as the main website.  It is available from the following URL:
+
+  http://www.myexperiment.org/search.xml?query=bioaid
+
+Particular types can be specified by the <tt>type</tt> query option:
+
+  http://www.myexperiment.org/search.xml?query=bioaid&type=workflow
+
+You can specify multiple types to search over, e.g.:
+
+  http://www.myexperiment.org/search.xml?query=example&type=workflow,pack
+
+Currently supported search types are:
+
+* user
+* workflow
+* file
+* group
+* pack
+
+The results can be paged through by using the <tt>num</tt> and <tt>page</tt> options:
+
+  http://www.myexperiment.org/search.xml?query=example&type=workflow,pack&num=5&page=2
+
+== Element selection ==
+
+The elements within each REST response can be tailored to include only the parts of the response of interest.  This saves bandwidth and response time!
+
+  http://www.myexperiment.org/workflow.xml?id=20&elements=title,description
+
+A listing of elements that can be returned for a particular resource can be found by clicking on the appropriate link in the Elements column of the table above.
+
+All elements can be returned to see which elements can be selected:
+
+  http://www.myexperiment.org/workflow.xml?id=20&all_elements=yes
+
+<i>Please do not use <tt>all_elements</tt> in your code!  We may restrict access to this feature once sufficient documentation exists for all the different elements.</i>
+
+== Versions ==
+
+For objects that have versions (e.g. Workflows), you may specify the specific version to be worked on by including <tt>version</tt> in the URI query. For example:
+
+  http://www.myexperiment.org/workflow.xml?id=20&version=1
+
+== Sorting ==
+
+Index requests can be sorted. By default, these results are sorted by ascending creation order but sorting by creation time (<tt>created</tt>), update time (<tt>updated</tt>), title (<tt>title</tt>) and name (<tt>name</tt>) is also possible. In addition, the results can be returned in reverse order.
+
+  http://www.myexperiment.org/workflows.xml?sort=title
+
+  http://www.myexperiment.org/files.xml?sort=title&order=reverse
+
+== Pagination ==
+
+For the index requests, a default maximum of 25 results is shown. This can be raised to 100 by using adding num to the query. A particular page of results can be selected by adding page to the query.
+
+  http://www.myexperiment.org/workflows.xml?num=50&page=2 
+
+== Privileges ==
+
+Some resources can be made private or shared only with a subset of myExperiment.  For these resources, the <tt>privileges</tt> element is used to manage them.  See [[Developer:API permissions|API permissions]] for further details.
+
+== Redirections ==
+
+There are two API requests that can be made that will return a redirect (HTTP 307 status) to the requested REST access URI.
+
+=== "Who am I?" ===
+
+This request will require authentication with the REST API.  Once successful authentication has taken place, a
+redirect is returned that refers to the REST access URI of the authenticated user.
+
+For example:
+
+  <tt>http://www.myexperiment.org/whoami.xml</tt>
+
+The above URL along with Don Cruickshank's credentials will redirect to:
+
+  <tt>http://www.myexperiment.org/user.xml?id=22</tt>
+
+=== REST Access URI ===
+
+This request takes the URL of a myExperiment resource, e.g. a workflow, and will then redirect to the REST access URL for that resource.
+
+For example:
+
+  <tt>http://www.myexperiment.org/rest-access.xml?resource=http://www.myexperiment.org/users/22</tt>
+
+will redirect to:
+
+  <tt>http://www.myexperiment.org/user.xml?id=22</tt>
+
+== Index filtered by tag ==
+
+For indices of taggable items, the index can be filtered on a particular tag.
+
+  http://www.myexperiment.org/workflows.xml?tag=bioaid
+
+== API version ==
+
+The version of the REST API that the server uses can be requested by including api_version in the query.
+
+  http://www.myexperiment.org/workflows.xml?api_version=yes
+
+== Error responses ==
+
+The general format of an error response from the REST API is an XML document with an <tt>error</tt> element. The <tt>code</tt> attribute contains a number that determines the class of error. The <tt>message</tt> attribute of the error element contains a human readable message describing the error.
+
+Example error response:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8"?> 
+<error message="Resource not found" code="404"/> 
+</pre>
+
+Error messages:
+
+{|
+!Message
+!Code
+|-
+|Resource not found
+|404
+|-
+|Not authorized
+|403
+|-
+|Resource not versioned
+|400
+|-
+|Resource version not found
+|404
+|-
+|Service unavailable
+|503
+|}
