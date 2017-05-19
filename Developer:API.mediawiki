@@ -4,7 +4,7 @@
 
 __TOC__
 
-If you wish to experiment with the API using test data, please use http://sandbox.myexperiment.org/ instead of the main site.  If you require any support or requests with regards to the myExperiment sandbox, please contact [mailto:dgc@ecs.soton.ac.uk Don Cruickshank].
+If you wish to experiment with the API using test data, please use http://sandbox.myexperiment.org/ instead of the main site.  If you require any support or requests with regards to the myExperiment sandbox, please contact [mailto:myexperiment-developers@googlegroups.com the myExperiment Developers List].
 
 The interactive HTTP request builder at http://sandbox.myexperiment.org/mashup/api is a great place to try out REST requests.
 
