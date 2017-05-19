@@ -5,7 +5,7 @@
 ** instructions.htm within the tar file gives comprehensive details of what the various applications are for and how to use them.
 
 * Once the file is untarred the URL of the client application can be determine.  This is required to register the client application.  It will be something like the following:
-  <nowiki>http://&lt;yourserver&gt;/&lt;yourfilepath&gt;/oauth4myexp/</nowiki>
+  <nowiki>http://<yourserver>/<yourfilepath>/oauth4myexp/</nowiki>
 
 * To register the client application log into the appropriate myExperiment server, (e.g.  [http://www.myexperiment.org http://www.myexperiment.org]).  Once logged into myExperiment go to the OAuth page (e.g. [http://www.myexperiment.org/oauth/ http://www.myexperiment.org/oauth/]) and click on '''Register Client Application''' The screen will look something like that displayed below.
 
@@ -20,7 +20,7 @@
 
 
 * From this page copy and paste the '''Consumer Key''' and '''Consumer Key''' values into the appropriate textfile field in the Config Generator provided with the PHP client application.  The URL for this will be something like:
-   <nowiki>http://&lt;yourserver&gt;/&lt;yourfilepath&gt;/oauth4myexp/config_generator.php</nowiki>
+   <nowiki>http://<yourserver>/<yourfilepath>/oauth4myexp/config_generator.php</nowiki>
 
 
 <center>[[Image:Myexp_oauth3.png]]</center>
@@ -38,8 +38,8 @@
 <center>[[Image:Myexp_oauth5.png]]</center>
 
 
-* On the Config Generator page as base64 encoded config will be displayed this needs to be copied and pasted in to Config.php in the inc folder of PHP client application.  After doing this load up the PHP client application, i.e. <nowiki>http://&lt;yourserver&gt;/&lt;yourfilepath&gt;/oauth4myexp/</nowiki>.  If this has succeeded the name of the server where the client application was registered should be displayed in the '''Connected to Server''' field.  The PHP client application can now be used to make API calls using OAuth.
+* On the Config Generator page as base64 encoded config will be displayed this needs to be copied and pasted in to Config.php in the inc folder of PHP client application.  After doing this load up the PHP client application, i.e. <nowiki>http://<yourserver>/<yourfilepath>/oauth4myexp/</nowiki>.  If this has succeeded the name of the server where the client application was registered should be displayed in the '''Connected to Server''' field.  The PHP client application can now be used to make API calls using OAuth.
 
-* <nowiki>http://&lt;yourserver&gt;/&lt;yourfilepath&gt;/oauth4myexp/template.php</nowiki> is also provided to allow developers to build upon to create their own bespoke client application.  Please read the details in instructions.htm, which comes with the PHP client application, for further details.
+* <nowiki>http://<yourserver>/<yourfilepath>/oauth4myexp/template.php</nowiki> is also provided to allow developers to build upon to create their own bespoke client application.  Please read the details in instructions.htm, which comes with the PHP client application, for further details.
 
 * For any problems with using OAuth for myExperiment API calls please contact [mailto:myexperiment-developers@googlegroups.com the myExperiment Developers List].
