@@ -325,11 +325,11 @@ redirect is returned that refers to the REST access URI of the authenticated use
 
 For example:
 
-  <tt>http://www.myexperiment.org/whoami.xml</tt>
+  http://www.myexperiment.org/whoami.xml
 
 The above URL along with Don Cruickshank's credentials will redirect to:
 
-  <tt>http://www.myexperiment.org/user.xml?id=22</tt>
+  http://www.myexperiment.org/user.xml?id=22
 
 === REST Access URI ===
 
@@ -337,11 +337,11 @@ This request takes the URL of a myExperiment resource, e.g. a workflow, and will
 
 For example:
 
-  <tt>http://www.myexperiment.org/rest-access.xml?resource=http://www.myexperiment.org/users/22</tt>
+  http://www.myexperiment.org/rest-access.xml?resource=http://www.myexperiment.org/users/22
 
 will redirect to:
 
-  <tt>http://www.myexperiment.org/user.xml?id=22</tt>
+  http://www.myexperiment.org/user.xml?id=22
 
 == Index filtered by tag ==
 
